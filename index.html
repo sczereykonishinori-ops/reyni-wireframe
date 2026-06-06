@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reyni — Diseñadora de Branding</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+  <style>
+    :root {
+      --cream: #FFF3BF;
+      --wine:  #480303;
+      --pink-card: #FF9CA4;
+      --dark: #480303;
+      --muted: #555;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'inter', 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+      background-color: var(--cream);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      background-color: var(--cream);
+      padding: 0.7rem 0;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+    .navbar-brand {
+      font-weight: 900;
+      font-size: 1.3rem;
+      color: var(--wine) !;
+    }
+    .nav-link {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--dark) ;
+      padding: 0.35rem 0.85rem ;
+    }
+    .nav-link:hover { color: var(--wine); }
+    .btn-nav {
+      background-color: var(--wine);
+      color: var(--cream);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.4rem 1.1rem;
+      border-radius: 4px;
+      border: none;
+      text-decoration: none;
+    }
+    .btn-nav:hover { background-color: #7a2338; color: #fff; }
+    .navbar-toggler {
+      border: 1.5px solid var(--wine);
+    }
+    .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%235C1A28' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background-color: var(--cream);
+      padding: 3.5rem 0 2rem;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--dark);
+      margin-bottom: 0.8rem;
+    }
+    .hero-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 1.6rem;
+      max-width: 340px;
+    }
+    .btn-hero-filled {
+      background-color: var(--wine);
+      color: var(--cream);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.5rem 1.3rem;
+      border-radius: 4px;
+      border: none;
+      text-decoration: none;
+      display: inline-block;
+      margin-right: 0.5rem;
+    }
+    .btn-hero-filled:hover { background-color: #7a2338; color: var(--cream); }
+    .btn-hero-outline {
+      background-color: transparent;
+      color: var(--dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.48rem 1.3rem;
+      border-radius: 4px;
+      border: 1.5px solid var(--dark);
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-hero-outline:hover { background-color: var(--dark); color: #fff; }
+
+    /* Hero image area */
+    .hero-img-wrap {
+      position: relative;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .hero-main-img {
+      width: 100%;
+      max-width: 340px;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #d0e8f5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      color: #999;
+      text-align: center;
+    }
+    .hero-img-placeholder {
+      width: 100%;
+      max-width: 340px;
+      height: 260px;
+      border-radius: 8px;
+      background: #cce3f0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: #5a8fa8;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .hero-img-placeholder i { font-size: 2.5rem; }
+
+    /* ── FEATURES ── */
+    .features {
+      background-color: var(--cream);
+      padding: 4rem 0 3rem;
+    }
+    .section-title {
+      font-size: clamp(1.4rem, 3vw, 1.9rem);
+      font-weight: 900;
+      text-align: center;
+      margin-bottom: 2.5rem;
+      color: var(--dark);
+    }
+    .feature-card {
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--cream);
+      border: none;
+      height: 100%;
+    }
+    .feature-img {
+      width: 100%;
+      height: 290px;
+      object-fit: cover;
+      display: block;
+    }
+    .feature-img-placeholder {
+      width: 100%;
+      height: 190px;
+      background: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 6px;
+      color: var(--cream);
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+  
+    .feature-body {
+      padding: 0.9rem 0.8rem 1rem;
+    }
+    .feature-body h5 {
+      font-size: 0.88rem;
+      font-weight: 900;
+      color: var(--dark);
+      margin-bottom: 0.3rem;
+      line-height: 1.3;
+    }
+    .feature-body p {
+      font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    /* ── TESTIMONIOS ── */
+    .testimonials {
+      background-color: var(--cream);
+      padding: 4rem 0 3.5rem;
+    }
+    .testi-card {
+      background-color: var(--pink-card);
+      border-radius: 10px;
+      padding: 1.2rem;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+    .testi-text {
+      font-size: 0.78rem;
+      color: var(--dark);
+      line-height: 1.6;
+font-style: normal;      flex: 1;
+    }
+    .testi-author {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-top: auto;
+    }
+    .testi-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(255, 244, 244, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      color: var(--wine);
+      flex-shrink: 0;
+    }
+    .testi-name {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin: 0;
+    }
+    .testi-role {
+      font-size: 0.7rem;
+      color: #666;
+      margin: 0;
+    }
+
+    /* ── ABOUT ── */
+    .about {
+      background-color: var(--cream);
+      padding: 4rem 0;
+    }
+    .about-photo-wrap {
+      display: flex;
+      justify-content: center;
+    }
+    .about-photo {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: var(--pink-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      color: var(--wine);
+      overflow: hidden;
+    }
+    .about-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+    .about h2 {
+      font-size: 1.5rem;
+      font-weight: 900;
+      margin-bottom: 0.7rem;
+    }
+    .about p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 0.6rem;
+    }
+    .chip {
+      display: inline-block;
+      background: rgba(92,26,40,0.1);
+      color: var(--wine);
+      border-radius: 50px;
+      padding: 0.25rem 0.8rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin: 0.15rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background-color: var(--cream);
+      color: var(--dark);
+      padding: 2.5rem 0 1.2rem;
+    }
+    footer .brand {
+      font-weight: 900;
+      font-size: 1.2rem;
+      color: var(--dark);
+    }
+    footer .fdesc {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.4rem;
+      line-height: 1.6;
+    }
+    footer h6 {
+      color: var(--dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+    footer a {
+      display: block;
+      color:var(--muted);
+      text-decoration: none;
+      font-size: 0.78rem;
+      margin-bottom: 0.3rem;
+    }
+    footer a:hover { color: var(--pink-card); }
+    .fsocial a {
+      display: inline-flex;
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      border: 1px --dark;
+      align-items: center;
+      justify-content: center;
+      color: var(--dark);
+      margin-right: 0.3rem;
+      font-size: 0.85rem;
+      text-decoration: none;
+    }
+    .fsocial a:hover { background: var(--pink-card); border-color: var(--pink-card); color: var(--wine); }
+    .fdivider { border-color: var(--muted); margin: 1.2rem 0 0.8rem; }
+    .fcopy { font-size: 0.7rem; color:var(--dark); text-align: center; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 767.98px) {
+      .hero { padding: 2rem 0 1.5rem; }
+      .hero-img-wrap { justify-content: center; margin-top: 2rem; }
+      .hero-img-placeholder { max-width: 100%; }
+    }
+    @media (max-width: 575.98px) {
+      .hero h1 { font-size: 1.8rem; }
+      .hero-ctas { display: flex; flex-direction: column; gap: 0.5rem; }
+      .btn-hero-filled, .btn-hero-outline { width: 100%; text-align: center; margin-right: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-md sticky-top">
+    <div class="container">
+<img src="assets/logo reyni png.png" alt="Logo" style="max-height: 40px; width: auto;">
+      <button class="navbar-toggler" type="button"
+        data-bs-toggle="collapse" data-bs-target="#navMenu"
+        aria-controls="navMenu" aria-expanded="false" aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav mx-auto gap-md-1">
+          <li class="nav-item"><a class="nav-link" href="#portafolio">Portafolio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#servicios">Servicios</a></li>
+          <li class="nav-item"><a class="nav-link" href="#sobre-mi">Sobre mí</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+        </ul>
+        <div class="mt-3 mt-md-0">
+          <a href="#contacto" class="btn-nav">Trabajemos juntos</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO / ABOVE THE FOLD -->
+  <section class="hero" id="inicio">
+    <div class="container">
+      <div class="row align-items-center">
+
+        <!-- Texto izquierda -->
+        <div class="col-md-6">
+          <h1>Diseñadora de<br>Branding</h1>
+          <p class="hero-sub">
+            Creo identidades visuales que conectan marcas con las personas. Trabajo en remoto, para el mundo.
+          </p>
+          <div class="hero-ctas mb-0">
+            <a href="#contacto" class="btn-hero-filled">Contáctame</a>
+            <a href="#portafolio" class="btn-hero-outline">Portafolio</a>
+          </div>
+        </div>
+
+        <!-- Imagen derecha — reemplaza el div por <img src="tu-imagen.jpg" ...> -->
+      <!-- Imagen derecha — visible solo en tablet y PC -->
+<div class="col-md-6">
+  <div class="hero-img-wrap">
+    <img src="assets/imagen 1 diseñada.png" alt="ace" 
+         style="width: 100%; max-width: 340px; height: 260px; object-fit: cover; border-radius: 8px;">
+  </div>
+</div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features" id="servicios">
+    <div class="container">
+      <h2 class="section-title">¿Qué ofrezco?</h2>
+      <div class="row g-3">
+
+        <!-- Tarjeta 1 -->
+        <div class="col-sm-6 col-lg-4">
+          <div class="feature-card">
+          <img src="assets/branding.png" class="feature-img" alt="Diseño de identidad de marca">
+            <div class="feature-body">
+              <h5>Diseño de identidad de marca</h5>
+              <p>Logos, paletas, tipografía y sistema visual completo.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tarjeta 2 -->
+        <div class="col-sm-6 col-lg-4">
+          <div class="feature-card">
+          <img src="assets/foto examen.png" class="feature-img" alt="Diseño de identidad de marca">
+            <div class="feature-body">
+              <h5>Contenido para redes sociales</h5>
+              <p>Contenido de calidad para llegar a más leads calificados.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tarjeta 3 -->
+        <div class="col-sm-6 col-lg-4">
+          <div class="feature-card">
+        <img src="assets/web.png" class="feature-img" alt="Diseño de identidad de marca">
+            <div class="feature-body">
+              <h5>Diseño web</h5>
+              <p>Posicionamiento visual alineado a los objetivos del negocio.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIOS -->
+  <section class="testimonials" id="testimonios">
+    <div class="container">
+      <h2 class="section-title">Lo que dicen mis clientes</h2>
+      <div class="row g-3">
+
+        <div class="col-md-4">
+          <div class="testi-card">
+            <p class="testi-text">"Antes de trabajar con ella, mi marca no tenía una identidad clara. Hoy tengo un logo, un sistema visual que realmente me representa. Mis clientes notan la diferencia al instante."</p>
+            <div class="testi-author">
+              <div class="testi-avatar"><i class="bi bi-person-fill"></i></div>
+              <div>
+                <p class="testi-name">Valentina Ríos</p>
+                <p class="testi-role">fundadora de Botanika Studio</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="testi-card">
+            <p class="testi-text">"En dos meses pasé de publicar sin rumbo a tener un feed coherente y profesional. El contenido que diseña no solo se ve bien, también convierte. Mis seguidores crecieron un 40%."</p>
+            <div class="testi-author">
+              <div class="testi-avatar"><i class="bi bi-person-fill"></i></div>
+              <div>
+                <p class="testi-name">Mateo Carrasco</p>
+                <p class="testi-role">emprendedor · @mateofit</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="testi-card">
+            <p class="testi-text">"Necesitaba una web que reflejara mi marca y fuera fácil de usar. El resultado superó mis expectativas: diseño cuidado, carga rápida y mis clientes la encuentran intuitiva desde el primer clic."</p>
+            <div class="testi-author">
+              <div class="testi-avatar"><i class="bi bi-person-fill"></i></div>
+              <div>
+                <p class="testi-name">Camila Herrera</p>
+                <p class="testi-role">psicóloga & coach de vida</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE MÍ -->
+  <section class="about" id="sobre-mi">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-md-4 text-center">
+        
+          <div class="about-photo-wrap">
+          <img src="assets/foto de perfil.jpeg" style="width:200px;height:200px;border-radius:50%;object-fit:cover;">
+          </div>
+        </div>
+        <div class="col-md-8">
+          <h2>Hola, soy Reyko</h2>
+          <p>Diseñadora gráfica especializada en branding. 
+Trabajo en remoto con emprendedores y empresas que quieren construir una identidad visual auténtica y memorable.</p>
+          <p>Mis valores</p>
+          <div class="mt-3">
+     
+            <span class="chip">Estrategia</span>
+            <span class="chip">Creatividad</span>
+            <span class="chip">Colaboración</span>
+        
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contacto">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+<img src="assets/logo reyni png.png" alt="Logo" style="max-height: 40px; width: auto;">
+          <p class="fdesc">Diseñadora gráfica especializada en branding. Trabajo en remoto para el mundo.</p>
+        </div>
+        <div class="col-6 col-md-2">
+          <h6>Navegación</h6>
+          <a href="#portafolio">Portafolio</a>
+          <a href="#servicios">Servicios</a>
+          <a href="#sobre-mi">Sobre mí</a>
+          <a href="#contacto">Contacto</a>
+        </div>
+        <div class="col-6 col-md-3">
+          <h6>Contacto</h6>
+          <a href="reyni.designs@gmail.com">reyni.designs@gmail.com</a>
+          <a href="tel:+59171010202">+591 71010202</a>
+        </div>
+        <div class="col-md-3">
+          <h6>Redes sociales</h6>
+          <div class="fsocial">
+            <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            <a href="#" aria-label="Behance"><i class="bi bi-behance"></i></a>
+            <a href="#" aria-label="Twitter/X"><i class="bi bi-twitter-x"></i></a>
+          </div>
+        </div>
+      </div>
+      <hr class="fdivider">
+      <p class="fcopy">© 2026 Reyni · Todos los derechos reservados</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
